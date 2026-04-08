@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: sispak_backend
+    ports:
+      - "5000:5000"
+    networks:
+      - sispaknet
+
+  frontend:
+    image: php:8.1-apache
+    container_name: sispak_frontend
+    volumes:
+      - ./frontend:/var/www/html
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    networks:
+      - sispaknet
+
+networks:
+  sispaknet:
+    driver: bridge

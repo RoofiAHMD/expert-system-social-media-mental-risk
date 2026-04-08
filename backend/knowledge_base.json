@@ -1,0 +1,98 @@
+{
+  "rules": [
+    {
+      "id": "Durasi ≥5 Jam & Gangguan Tidur",
+      "conditions": {"use_hours": {"gte": 5}, "sleep_disturb": true},
+      "weight": 3,
+      "conclusion": {
+        "risk": "Tinggi",
+        "reason": "Durasi penggunaan ≥5 jam dan mengalami gangguan tidur menandakan potensi kecanduan digital.",
+        "recommendation": [
+          "Uninstall aplikasi media sosial selama 1 bulan.",
+          "Tidur lebih awal dan hindari layar sebelum tidur.",
+          "Gunakan waktu luang untuk aktivitas fisik dan membaca buku."
+        ]
+      }
+    },
+    {
+      "id": "FOMO ≥5 & Perbandingan Sosial ≥5",
+      "conditions": {"fomo": {"gte": 5}, "comparison": {"gte": 5}, "mood_low": true},
+      "weight": 2.5,
+      "conclusion": {
+        "risk": "Tinggi",
+        "reason": "FOMO tinggi dan sering membandingkan diri di media sosial dengan suasana hati negatif menunjukkan tekanan emosional.",
+        "recommendation": [
+          "Lakukan digital detox minimal 1 minggu.",
+          "Kurangi konsumsi konten yang memicu perbandingan diri.",
+          "Bangun koneksi sosial langsung dengan teman atau keluarga."
+        ]
+      }
+    },
+    {
+      "id": "Paparan Konten Negatif & Mood Rendah",
+      "conditions": {"exposure_negative": true, "mood_low": true, "use_hours": {"gte": 5}},
+      "weight": 2,
+      "conclusion": {
+        "risk": "Tinggi",
+        "reason": "Paparan konten negatif yang lama dengan mood rendah meningkatkan risiko stres digital.",
+        "recommendation": [
+          "Kurangi konten negatif dan lakukan aktivitas yang menenangkan.",
+          "Gunakan waktu offline untuk relaksasi atau olahraga ringan."
+        ]
+      }
+    },
+    {
+      "id": "Durasi 2–5 Jam atau FOMO Sedang",
+      "conditions": {"use_hours": {"gte": 2, "lt": 5}, "fomo": {"gte": 2, "lt": 5}},
+      "weight": 1.5,
+      "conclusion": {
+        "risk": "Sedang",
+        "reason": "Durasi penggunaan sedang (2–5 jam) dan FOMO moderat menunjukkan potensi awal ketergantungan media sosial.",
+        "recommendation": [
+          "Batasi waktu bermain maksimal 2 jam per hari.",
+          "Alihkan fokus pada kegiatan nyata seperti belajar atau hobi.",
+          "Gunakan media sosial secara sadar, bukan impulsif."
+        ]
+      }
+    },
+    {
+      "id": "Paparan Negatif Ringan",
+      "conditions": {"exposure_negative": true, "use_hours": {"gte": 2, "lt": 5}, "mood_low": false},
+      "weight": 1.2,
+      "conclusion": {
+        "risk": "Sedang",
+        "reason": "Paparan konten negatif ringan dengan durasi sedang perlu diwaspadai agar tidak menurunkan mood.",
+        "recommendation": [
+          "Seleksi akun yang diikuti agar tidak memicu stres.",
+          "Luangkan waktu untuk aktivitas positif di dunia nyata."
+        ]
+      }
+    },
+    {
+      "id": "Penggunaan Ringan & Seimbang",
+      "conditions": {"use_hours": {"gte": 2, "lt": 5}, "sleep_disturb": false, "fomo": {"lt": 2}, "mood_low": false},
+      "weight": 1,
+      "conclusion": {
+        "risk": "Rendah",
+        "reason": "Penggunaan 2–5 jam tanpa gangguan tidur dan emosi negatif menunjukkan keseimbangan digital yang baik.",
+        "recommendation": [
+          "Pertahankan kebiasaan positif ini.",
+          "Gunakan media sosial secara produktif dan edukatif."
+        ]
+      }
+    },
+    {
+      "id": "Penggunaan <2 Jam & Kondisi Sehat",
+      "conditions": {"use_hours": {"lt": 2}, "sleep_disturb": false, "fomo": {"lt": 2}, "mood_low": false},
+      "weight": 1,
+      "conclusion": {
+        "risk": "Rendah",
+        "reason": "Penggunaan sangat rendah (<2 jam) dengan kondisi emosional stabil menandakan kontrol diri dan keseimbangan digital optimal.",
+        "recommendation": [
+          "Kamu sudah memiliki keseimbangan digital yang sangat baik.",
+          "Teruskan kebiasaan positif dan inspiratif ini."
+        ]
+      }
+    }
+  ]
+}
